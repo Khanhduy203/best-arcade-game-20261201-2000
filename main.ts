@@ -4,7 +4,7 @@
    vendor/makefun-game.ts. Node standard library only; no network.
    Runs twice under the grader and must write identical bytes. */
 
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -21,9 +21,11 @@ const CAPS: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
-rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 cpSync(join(repoRoot, 'game'), join(outDir, 'game'), { recursive: true });
 cpSync(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
 const dossier = buildDossier(outDir, CAPS);
 writeFileSync(join(outDir, 'dossier.json'), dossier);
+// The grader reads /output as a different user: dossier.json must be
+// world-readable regardless of the process umask (0644, not 0660).
+chmodSync(join(outDir, 'dossier.json'), 0o644);
