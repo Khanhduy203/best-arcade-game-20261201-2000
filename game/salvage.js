@@ -55,6 +55,7 @@ class SalvageGame {
     this.shake = 0;
     this.spawnTimer = 0;
     this.wavePause = 0;
+    this.sweepShards = false;
     this.pendingWaveBanner = false;
     this.newBest = false;
     this.banner = null;
@@ -189,6 +190,7 @@ class SalvageGame {
     this.invuln = 0;
     this.shake = 0;
     this.wavePause = 0;
+    this.sweepShards = false;
     this.entities = [];
     this.particles = [];
     this.popups = [];
@@ -348,6 +350,10 @@ class SalvageGame {
       remaining.push(e);
     }
     this.entities = remaining;
+    if (this.sweepShards) {
+      this.sweepShards = false;
+      this.entities = this.entities.filter((o) => o.kind === 'mine' || o.kind === 'comet');
+    }
   }
 
   collectShard(e) {
@@ -373,7 +379,11 @@ class SalvageGame {
       this.caughtThisWave = 0;
       this.wavePause = 1.6;
       this.pendingWaveBanner = true;
-      this.entities = this.entities.filter((o) => o.kind === 'mine' || o.kind === 'comet');
+      /* Defer the field sweep until the collision loop finishes: the
+         loop rebuilds this.entities from `remaining` afterwards, so a
+         filter applied here would be overwritten and the shards would
+         stay on screen (and count toward the next wave's quota). */
+      this.sweepShards = true;
     }
   }
 
