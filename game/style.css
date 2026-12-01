@@ -1,0 +1,26 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #04050d;
+  overflow: hidden;
+}
+
+#stage {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 50% 30%, #0a0e28 0%, #04050d 70%);
+}
+
+#game {
+  display: block;
+  width: min(100vw, 177.78vh);
+  height: auto;
+  max-height: 100vh;
+  background: #05060f;
+  box-shadow: 0 0 60px rgba(64, 120, 255, 0.18), 0 0 120px rgba(140, 60, 220, 0.10);
+  cursor: crosshair;
+}
